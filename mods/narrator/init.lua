@@ -55,6 +55,8 @@ minetest.register_chatcommand("start", {
 	privs = {shout = true},
 	func = function(name)
 		playername = name
+		player = minetest.get_player_by_name(playername)
+		player:set_pos({x = 12, y = 11, z = 12})
 		narrator.play_track("lobby")
 	end
 })
